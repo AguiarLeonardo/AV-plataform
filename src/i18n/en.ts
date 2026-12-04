@@ -211,6 +211,10 @@ export default {
       loadingProgressText: "Loading panorama… {percent}%",
       errorText: "We couldn't load the 360° view. Please try again later.",
     },
+    videoPlayer: {
+      pauseLabel: "Pause video",
+      playLabel: "Play video",
+    },
     detail: {
       quoteCta: "Request a Quote",
       viewProductCta: "View product in the store",

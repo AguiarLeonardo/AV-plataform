@@ -226,6 +226,10 @@ const es = {
       loadingProgressText: "Cargando panorámica… {percent}%",
       errorText: "No se pudo cargar la vista 360°. Inténtalo de nuevo más tarde.",
     },
+    videoPlayer: {
+      pauseLabel: "Pausar video",
+      playLabel: "Reproducir video",
+    },
     detail: {
       quoteCta: "Solicitar Cotización",
       viewProductCta: "Ver producto en la tienda",
