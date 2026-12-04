@@ -55,16 +55,26 @@ const offices = [
   {
     name: t(lang, "common.officeVenezuela"),
     items: [
-      { Icon: Phone, text: "+58 212-9924333" },
-      { Icon: Mail, text: "proyectos@asiaven.com" },
-      { Icon: MapPin, text: "C.C Paseo Las Mercedes, Piso 2, Caracas, Venezuela" },
+      {
+        Icon: Phone,
+        entries: [
+          { text: "+58 212-9924333" },
+          { text: "+58 412-2712253", href: "tel:+584122712253" },
+        ],
+      },
+      { Icon: Mail, entries: [{ text: "proyectos@asiaven.com" }] },
+      { Icon: MapPin, entries: [{ text: "C.C Paseo Las Mercedes, Piso 2, Caracas, Venezuela" }] },
     ],
   },
   {
     name: t(lang, "common.officeUnitedStates"),
     items: [
-      { Icon: Phone, text: t(lang, "common.usOfficePhone") },
-      { Icon: MapPin, text: t(lang, "common.usOfficeAddress") },
+      { Icon: Phone, entries: [{ text: t(lang, "common.usOfficePhone") }] },
+      {
+        Icon: Mail,
+        entries: [{ text: t(lang, "common.usOfficeEmail"), href: `mailto:${t(lang, "common.usOfficeEmail")}` }],
+      },
+      { Icon: MapPin, entries: [{ text: t(lang, "common.usOfficeAddress") }] },
     ],
   },
 ];
@@ -140,10 +150,20 @@ const legalLinks = [
                 {office.name}
               </span>
               <ul class="flex flex-col gap-3">
-                {office.items.map(({ Icon, text }) => (
-                  <li class="flex items-center gap-3 text-sm text-gray-400">
-                    <Icon className="h-5 w-5 flex-shrink-0 text-gray-300" strokeWidth={1.5} />
-                    <span>{text}</span>
+                {office.items.map(({ Icon, entries }) => (
+                  <li class="flex items-start gap-3 text-sm text-gray-400">
+                    <Icon className="mt-0.5 h-5 w-5 flex-shrink-0 text-gray-300" strokeWidth={1.5} />
+                    <div class="flex flex-col gap-1">
+                      {entries.map(({ text, href }) =>
+                        href ? (
+                          <a href={href} class="transition-colors duration-200 hover:text-white">
+                            {text}
+                          </a>
+                        ) : (
+                          <span>{text}</span>
+                        )
+                      )}
+                    </div>
                   </li>
                 ))}
               </ul>

@@ -151,6 +151,7 @@ const es = {
     officeUnitedStates: "Oficina en Estados Unidos",
     usOfficeAddress: "17051 SW 92nd St, Miami, FL 33196, EE. UU.",
     usOfficePhone: "+1 (305) 721-8840",
+    usOfficeEmail: "sales@ironhaven.us",
     addressLabel: "Dirección",
     phoneLabel: "Teléfono",
     emailLabel: "Email",
