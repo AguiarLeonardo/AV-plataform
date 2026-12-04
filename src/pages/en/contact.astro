@@ -12,16 +12,28 @@ const offices = [
   {
     name: en.common.officeVenezuela,
     contactInfo: [
-      { Icon: MapPin, label: en.common.addressLabel, value: "C.C Paseo Las Mercedes Piso 2" },
-      { Icon: Phone, label: en.common.phoneLabel, value: "+58 212-9924333" },
-      { Icon: Mail, label: en.common.emailLabel, value: "proyectos@asiaven.com" },
+      { Icon: MapPin, label: en.common.addressLabel, entries: [{ text: "C.C Paseo Las Mercedes Piso 2" }] },
+      {
+        Icon: Phone,
+        label: en.common.phoneLabel,
+        entries: [
+          { text: "+58 212-9924333" },
+          { text: "+58 412-2712253", href: "tel:+584122712253" },
+        ],
+      },
+      { Icon: Mail, label: en.common.emailLabel, entries: [{ text: "proyectos@asiaven.com" }] },
     ],
   },
   {
     name: en.common.officeUnitedStates,
     contactInfo: [
-      { Icon: MapPin, label: en.common.addressLabel, value: en.common.usOfficeAddress },
-      { Icon: Phone, label: en.common.phoneLabel, value: en.common.usOfficePhone },
+      { Icon: MapPin, label: en.common.addressLabel, entries: [{ text: en.common.usOfficeAddress }] },
+      { Icon: Phone, label: en.common.phoneLabel, entries: [{ text: en.common.usOfficePhone }] },
+      {
+        Icon: Mail,
+        label: en.common.emailLabel,
+        entries: [{ text: en.common.usOfficeEmail, href: `mailto:${en.common.usOfficeEmail}` }],
+      },
     ],
   },
 ];
@@ -47,14 +59,27 @@ const offices = [
               <div>
                 <h3 class="mb-5 text-lg font-bold text-corporativo-gray">{office.name}</h3>
                 <div class="flex flex-col gap-6">
-                  {office.contactInfo.map(({ Icon, label, value }) => (
+                  {office.contactInfo.map(({ Icon, label, entries }) => (
                     <div class="flex items-start gap-4">
                       <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-blue-50">
                         <Icon className="h-5 w-5 text-corporativo-blue" />
                       </div>
                       <div>
                         <p class="text-sm font-semibold uppercase tracking-wide text-gray-400">{label}</p>
-                        <p class="text-lg text-corporativo-gray">{value}</p>
+                        <div class="flex flex-col gap-0.5">
+                          {entries.map(({ text, href }) =>
+                            href ? (
+                              <a
+                                href={href}
+                                class="text-lg text-corporativo-gray transition-colors hover:text-corporativo-blue"
+                              >
+                                {text}
+                              </a>
+                            ) : (
+                              <p class="text-lg text-corporativo-gray">{text}</p>
+                            )
+                          )}
+                        </div>
                       </div>
                     </div>
                   ))}

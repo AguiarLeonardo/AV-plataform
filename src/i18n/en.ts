@@ -141,6 +141,7 @@ export default {
     officeUnitedStates: "United States Office",
     usOfficeAddress: "17051 SW 92nd St, Miami, FL 33196, USA",
     usOfficePhone: "+1 (305) 721-8840",
+    usOfficeEmail: "sales@ironhaven.us",
     addressLabel: "Address",
     phoneLabel: "Phone",
     emailLabel: "Email",
