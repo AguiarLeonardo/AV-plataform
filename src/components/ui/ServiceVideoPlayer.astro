@@ -1,0 +1,87 @@
+---
+import { Pause, Play } from "lucide-react";
+
+interface Props {
+  webm: string;
+  mp4?: string;
+  poster: string;
+  pauseLabel: string;
+  playLabel: string;
+}
+
+const { webm, mp4, poster, pauseLabel, playLabel } = Astro.props;
+---
+
+<div
+  data-service-video-player
+  class="relative aspect-square w-full overflow-hidden rounded-xl bg-corporativo-gray shadow-lg"
+>
+  <video
+    data-service-video
+    class="h-full w-full cursor-pointer object-cover"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    poster={poster}
+  >
+    <source src={webm} type="video/webm" />
+    {mp4 && <source src={mp4} type="video/mp4" />}
+  </video>
+
+  <button
+    type="button"
+    data-service-video-toggle
+    aria-label={pauseLabel}
+    data-pause-label={pauseLabel}
+    data-play-label={playLabel}
+    aria-pressed="false"
+    class="absolute bottom-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-colors hover:bg-corporativo-blue focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black/40"
+  >
+    <Pause data-icon-pause className="h-4 w-4" />
+    <Play data-icon-play className="hidden h-4 w-4" />
+  </button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-service-video-player]").forEach((container) => {
+    const video = container.querySelector<HTMLVideoElement>("[data-service-video]");
+    const button = container.querySelector<HTMLButtonElement>("[data-service-video-toggle]");
+    const iconPause = container.querySelector<HTMLElement>("[data-icon-pause]");
+    const iconPlay = container.querySelector<HTMLElement>("[data-icon-play]");
+
+    if (!video || !button || !iconPause || !iconPlay) return;
+
+    const pauseLabel = button.dataset.pauseLabel ?? "";
+    const playLabel = button.dataset.playLabel ?? "";
+
+    const syncUI = (isPaused: boolean) => {
+      button.setAttribute("aria-pressed", String(isPaused));
+      button.setAttribute("aria-label", isPaused ? playLabel : pauseLabel);
+      iconPause.classList.toggle("hidden", isPaused);
+      iconPlay.classList.toggle("hidden", !isPaused);
+    };
+
+    const togglePlayback = () => {
+      if (video.paused) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    };
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      video.removeAttribute("autoplay");
+      video.pause();
+      syncUI(true);
+    } else {
+      syncUI(video.paused);
+    }
+
+    video.addEventListener("play", () => syncUI(false));
+    video.addEventListener("pause", () => syncUI(true));
+    video.addEventListener("click", togglePlayback);
+    button.addEventListener("click", togglePlayback);
+  });
+</script>

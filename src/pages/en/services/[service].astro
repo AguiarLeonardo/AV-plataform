@@ -1,6 +1,7 @@
 ---
 import Layout from "../../../layouts/Layout.astro";
 import ServiceSlider from "../../../components/react/ServiceSlider.tsx";
+import ServiceVideoPlayer from "../../../components/ui/ServiceVideoPlayer.astro";
 import ProductFeatureSlider from "../../../components/react/ProductFeatureSlider.tsx";
 import { services, type SubProduct } from "../../../data/services";
 import { Download, AlertTriangle } from "lucide-react";
@@ -47,7 +48,17 @@ const whatsappHref = buildWhatsappHref(whatsappMessages[service.slug]);
 <Layout title={`${localize(service.title, lang)} - Asiaven`} dynamicHreflang={detailUrls}>
   <div class="max-w-7xl mx-auto px-4 pt-24 pb-16 md:pt-32 md:pb-24">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-      <ServiceSlider images={service.images} client:load />
+      {"video" in service && service.video ? (
+        <ServiceVideoPlayer
+          webm={service.video.webm}
+          mp4={service.video.mp4}
+          poster={service.images[0]}
+          pauseLabel={t(lang, "services.videoPlayer.pauseLabel")}
+          playLabel={t(lang, "services.videoPlayer.playLabel")}
+        />
+      ) : (
+        <ServiceSlider images={service.images} client:load />
+      )}
 
       <div class="prose prose-lg text-gray-700">
         <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">

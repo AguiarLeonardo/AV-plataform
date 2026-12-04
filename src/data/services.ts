@@ -8,12 +8,19 @@ export interface SubProduct {
   panorama360?: string;
 }
 
+export interface ServiceVideo {
+  webm: string;
+  mp4?: string;
+}
+
 export interface Service {
   slug: string;
   title: Localized<string>;
   shortDescription: Localized<string>;
   fullDescription: Localized<string[]>;
   images: string[];
+  /** Video de detalle sin audio (opcional, compartido ES/EN). Si existe, reemplaza al slider en la vista de detalle; las vistas de listado y el poster siguen usando `images[0]`. */
+  video?: ServiceVideo;
   /** Solo ascensores y escaleras-mecanicas lo tienen hoy. La página los renderiza si existen, sin preguntar por slug. */
   subProducts?: SubProduct[];
   /** Encabezado de la sección de subproductos — viaja junto con subProducts porque el texto difiere por servicio (ver servicios/[servicio].astro). */
@@ -42,8 +49,8 @@ export const services = [
     },
     images: [
       "/images/corporativo/servicios/ascensores/ascensor-panel.webp",
-      "/images/corporativo/servicios/ascensores/ascensor-cuarto-maquinas.webp",
       "/images/corporativo/servicios/ascensores/ascensor-cabina.webp",
+      "/images/corporativo/servicios/ascensores/ascensor-barandas.webp",
     ],
     subProductsHeading: {
       es: "Nuestras Soluciones en Elevación",
@@ -256,6 +263,10 @@ export const services = [
       "/images/corporativo/servicios/tecnologia-y-telecomunicaciones/pantalla-led.webp",
       "/images/corporativo/servicios/tecnologia-y-telecomunicaciones/switch-redes.webp",
     ],
+    video: {
+      webm: "/videos/servicio-tecnologia.webm",
+      mp4: "/videos/servicio-tecnologia.mp4",
+    },
   },
   {
     slug: "envases" as const,
@@ -303,8 +314,8 @@ export const services = [
     },
     images: [
       "/images/corporativo/servicios/construccion/obra-en-construccion.webp",
-      "/images/corporativo/servicios/construccion/estructura-metalica.webp",
-      "/images/corporativo/servicios/construccion/maquinaria-pesada.webp",
+      "/images/corporativo/servicios/construccion/obra-en-construccion2.webp",
+      "/images/corporativo/servicios/construccion/obra-en-construccion3.webp",
     ],
   },
   {
@@ -353,7 +364,7 @@ export const services = [
     },
     images: [
       "/images/corporativo/servicios/compras-internacionales/puerto-contenedores.webp",
-      "/images/corporativo/servicios/compras-internacionales/logistica-importacion.webp",
+      "/images/corporativo/servicios/compras-internacionales/contenedor.webp",
       "/images/corporativo/servicios/compras-internacionales/camion-puerto.webp",
     ],
   },
