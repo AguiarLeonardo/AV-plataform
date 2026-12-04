@@ -218,8 +218,6 @@ export const services = [
     },
     images: [
       "/images/corporativo/servicios/escaleras-mecanicas/escalera-centro-comercial.webp",
-      "/images/corporativo/servicios/escaleras-mecanicas/escalera-peldanos.webp",
-      "/images/corporativo/servicios/escaleras-mecanicas/rampa-mecanica.webp",
     ],
     video: {
       webm: "/videos/servicio-escaleras.webm",

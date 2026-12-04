@@ -180,6 +180,9 @@ export default {
     fieldSubject: "Subject",
     fieldMessage: "Message",
     submitButton: "Send",
+    sendingButton: "Sending...",
+    successMessage: "Your message has been sent successfully. Our team will get back to you shortly.",
+    errorMessage: "We could not send your message right now. Please write directly to proyectos@asiaven.com.",
     moreInfoEyebrow: "More Information",
     faqHeading: "Frequently Asked Questions",
     faqs: [
