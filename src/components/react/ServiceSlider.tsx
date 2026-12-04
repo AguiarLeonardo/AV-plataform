@@ -3,10 +3,20 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 interface Props {
   images: string[];
+  serviceTitle: string;
+  lang?: "es" | "en";
 }
 
-export default function ServiceSlider({ images }: Props) {
+export default function ServiceSlider({ images, serviceTitle, lang = "es" }: Props) {
   const [currentIndex, setCurrentIndex] = useState(0);
+
+  const isEn = lang === "en";
+  const imageAlt = isEn
+    ? `Grupo Asiaven ${serviceTitle} — View ${currentIndex + 1}`
+    : `${serviceTitle} Grupo Asiaven — Vista ${currentIndex + 1}`;
+  const prevLabel = isEn ? "Previous image" : "Imagen anterior";
+  const nextLabel = isEn ? "Next image" : "Siguiente imagen";
+  const goToLabel = (index: number) => (isEn ? `Go to image ${index + 1}` : `Ir a la imagen ${index + 1}`);
 
   const prevSlide = () => {
     setCurrentIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
@@ -21,7 +31,7 @@ export default function ServiceSlider({ images }: Props) {
       <img
         key={images[currentIndex]}
         src={images[currentIndex]}
-        alt={`Imagen ${currentIndex + 1}`}
+        alt={imageAlt}
         className="absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ease-in-out"
       />
 
@@ -30,7 +40,7 @@ export default function ServiceSlider({ images }: Props) {
           <button
             onClick={prevSlide}
             className="absolute left-4 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm transition-colors hover:bg-corporativo-blue"
-            aria-label="Imagen anterior"
+            aria-label={prevLabel}
           >
             <ChevronLeft className="h-6 w-6" />
           </button>
@@ -38,7 +48,7 @@ export default function ServiceSlider({ images }: Props) {
           <button
             onClick={nextSlide}
             className="absolute right-4 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm transition-colors hover:bg-corporativo-blue"
-            aria-label="Siguiente imagen"
+            aria-label={nextLabel}
           >
             <ChevronRight className="h-6 w-6" />
           </button>
@@ -51,7 +61,7 @@ export default function ServiceSlider({ images }: Props) {
                 className={`h-2 rounded-full transition-all duration-300 ${
                   index === currentIndex ? "w-8 bg-corporativo-blue" : "w-2 bg-white/60 hover:bg-white"
                 }`}
-                aria-label={`Ir a la imagen ${index + 1}`}
+                aria-label={goToLabel(index)}
               />
             ))}
           </div>

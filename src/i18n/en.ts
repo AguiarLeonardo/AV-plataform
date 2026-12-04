@@ -344,9 +344,9 @@ export default {
   },
   seo: {
     home: {
-      title: "Asiaven - Home",
+      title: "Grupo Asiaven | Elevator Manufacturers & Corporate Solutions",
       description:
-        "Grupo Asiaven - Comprehensive corporate solutions. Specialists in vertical mobility, technological infrastructure, and top-tier industrial equipment.",
+        "Grupo Asiaven: direct manufacturers of elevators and escalators. Corporate solutions in technology, packaging, and construction in Venezuela and the US.",
     },
     contact: {
       title: "Contact Us - Asiaven",

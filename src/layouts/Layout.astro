@@ -4,17 +4,37 @@ import Navbar from "../components/sections/Navbar.astro";
 import Footer from "../components/sections/Footer.astro";
 import WhatsAppButton from "../components/sections/WhatsAppButton.astro";
 import Hreflang from "../components/seo/Hreflang.astro";
-import type { RouteKey } from "../i18n/routes";
+import {
+  buildAbsoluteUrl,
+  getTranslatedEntry,
+  isTranslated,
+  routes,
+  type RouteKey,
+} from "../i18n/routes";
 import { t } from "../i18n/utils";
+import {
+  buildOrganizationJsonLd,
+  DEFAULT_OG_IMAGE,
+  normalizeCanonicalUrl,
+  SITE_NAME,
+  toAbsoluteAssetUrl,
+  type JsonLdSchema,
+} from "../utils/seo";
 
 interface Props {
   title?: string;
   /** Si la página no pasa la suya, cae a common.defaultDescription del locale activo (no hardcodeada). */
   description?: string;
+  /** Imagen relativa o absoluta para Open Graph y Twitter Cards; cae a DEFAULT_OG_IMAGE si no se pasa. */
+  ogImage?: string;
+  ogType?: "website" | "article" | "product";
+  /** Esquemas JSON-LD adicionales al Organization global. */
+  jsonLd?: JsonLdSchema | JsonLdSchema[];
+  noindex?: boolean;
   /** Solo lo pasan las páginas ya traducidas con una RouteKey fija de un solo par {es,en}. Opcional: el resto del sitio no lo pasa todavía y no debe romperse por eso. */
   routeKey?: RouteKey;
   /**
-   * Par {es,en} explícito para páginas de detalle con slug traducido (8
+   * Par {es,en} explícito para páginas de detalle con slug traducido (7
    * páginas de servicios, cada una con su propio par) — no encajan en una
    * RouteKey única. Tiene prioridad sobre `routeKey` si ambos llegan.
    */
@@ -22,8 +42,38 @@ interface Props {
 }
 
 const lang = Astro.currentLocale === "en" ? "en" : "es";
-const { title = "Asiaven - B2B", description, routeKey, dynamicHreflang } = Astro.props;
+const {
+  title = "Asiaven - B2B",
+  description,
+  ogImage,
+  ogType = "website",
+  jsonLd,
+  noindex = false,
+  routeKey,
+  dynamicHreflang,
+} = Astro.props;
+
+const site = Astro.site ?? new URL("https://www.asiaven.com");
 const metaDescription = description ?? t(lang, "common.defaultDescription");
+
+let canonicalUrl: string;
+if (dynamicHreflang) {
+  canonicalUrl = buildAbsoluteUrl(lang === "en" ? dynamicHreflang.en : dynamicHreflang.es, site.origin);
+} else if (routeKey) {
+  const translated = getTranslatedEntry(routeKey);
+  const path = lang === "en" && translated ? translated.en : routes[routeKey].es;
+  canonicalUrl = buildAbsoluteUrl(path, site.origin);
+} else {
+  canonicalUrl = normalizeCanonicalUrl(Astro.url.pathname, site);
+}
+
+const hasTranslation = Boolean(dynamicHreflang || (routeKey && isTranslated(routeKey)));
+const ogLocale = lang === "en" ? "en_US" : "es_VE";
+const ogLocaleAlternate = lang === "en" ? "es_VE" : "en_US";
+const ogImageUrl = toAbsoluteAssetUrl(ogImage ?? DEFAULT_OG_IMAGE, site);
+
+const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const jsonLdSchemas: JsonLdSchema[] = [buildOrganizationJsonLd(site), ...extraSchemas];
 ---
 
 <!doctype html>
@@ -32,10 +82,32 @@ const metaDescription = description ?? t(lang, "common.defaultDescription");
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={metaDescription} />
+    {noindex && <meta name="robots" content="noindex,nofollow" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <title>{title}</title>
-    {dynamicHreflang ? <Hreflang urls={dynamicHreflang} /> : routeKey && <Hreflang routeKey={routeKey} />}
+    {dynamicHreflang ? (
+      <Hreflang urls={dynamicHreflang} />
+    ) : routeKey ? (
+      <Hreflang routeKey={routeKey} />
+    ) : (
+      <link rel="canonical" href={canonicalUrl} />
+    )}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={ogLocale} />
+    {hasTranslation && <meta property="og:locale:alternate" content={ogLocaleAlternate} />}
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={metaDescription} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    {jsonLdSchemas.map((schema) => (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
   </head>
   <body class="bg-white text-corporativo-gray antialiased">
     <Navbar routeKey={routeKey} switcherEntry={dynamicHreflang} />

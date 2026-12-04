@@ -13,11 +13,18 @@ export interface ServiceVideo {
   mp4?: string;
 }
 
+export interface ServiceSeo {
+  title: Localized<string>;
+  description: Localized<string>;
+  ogImage?: string;
+}
+
 export interface Service {
   slug: string;
   title: Localized<string>;
   shortDescription: Localized<string>;
   fullDescription: Localized<string[]>;
+  seo: ServiceSeo;
   images: string[];
   /** Video de detalle sin audio (opcional, compartido ES/EN). Si existe, reemplaza al slider en la vista de detalle; las vistas de listado y el poster siguen usando `images[0]`. */
   video?: ServiceVideo;
@@ -39,13 +46,23 @@ export const services = [
       es: [
         "En Asiaven somos fabricantes directos: diseñamos, fabricamos e instalamos sistemas de elevación vertical de última generación bajo los más altos estándares internacionales de seguridad y eficiencia energética. Controlar la fabricación desde origen nos permite adaptar cada ascensor a las exigencias técnicas y arquitectónicas de torres corporativas, conjuntos residenciales, hospitales y centros comerciales, acompañando el proyecto desde la ingeniería inicial hasta la puesta en marcha.",
         "Contamos con programas de modernización que extienden la vida útil de equipos existentes, incorporando tecnología de control inteligente, ahorro energético y mejoras sustanciales en el confort y la seguridad de los usuarios finales.",
-        "Nuestro servicio de mantenimiento preventivo y correctivo asegura la continuidad operativa, con tiempos de respuesta rápidos y personal especializado disponible para atender cualquier eventualidad en la infraestructura vertical de nuestros clientes.",
+        "Nuestro servicio de mantenimiento preventivo y correctivo asegura la continuidad operativa en Caracas, toda Venezuela y EE. UU., con tiempos de respuesta rápidos y personal especializado disponible para atender cualquier eventualidad en la infraestructura vertical de nuestros clientes.",
       ],
       en: [
         "At Asiaven we are direct manufacturers: we design, manufacture, and install state-of-the-art vertical elevation systems built to the highest international standards for safety and energy efficiency. In-house manufacturing allows us to tailor every elevator to the technical and architectural demands of corporate towers, residential complexes, hospitals, and shopping centers, supporting each project from initial engineering through commissioning.",
         "We offer modernization programs that extend the service life of existing equipment, incorporating smart control technology, energy savings, and substantial improvements in end-user comfort and safety.",
-        "Our preventive and corrective maintenance service ensures operational continuity, with fast response times and specialized staff available to address any incident in our clients' vertical infrastructure.",
+        "Our preventive and corrective maintenance service ensures operational continuity across Caracas, nationwide in Venezuela, and in the US, with fast response times and specialized staff available to address any incident in our clients' vertical infrastructure.",
       ],
+    },
+    seo: {
+      title: {
+        es: "Fabricantes de Ascensores en Venezuela | Grupo Asiaven",
+        en: "Direct Elevator Manufacturers & Installation | Asiaven",
+      },
+      description: {
+        es: "Fabricantes directos de ascensores residenciales, corporativos, panorámicos y hospitalarios. Instalación, modernización y mantenimiento en Venezuela y EE. UU.",
+        en: "Direct manufacturers of residential, corporate, panoramic, and hospital elevators. Installation, modernization, and maintenance in Venezuela and the US.",
+      },
     },
     images: [
       "/images/corporativo/servicios/ascensores/ascensor-panel.webp",
@@ -189,6 +206,16 @@ export const services = [
         "Our preventive maintenance plan is designed to maximize equipment lifespan, minimizing operational interruptions and ensuring compliance with current technical regulations in every country where we operate.",
       ],
     },
+    seo: {
+      title: {
+        es: "Fabricantes de Escaleras Mecánicas | Grupo Asiaven B2B",
+        en: "Direct Escalator & Moving Walkway Manufacturers | Asiaven",
+      },
+      description: {
+        es: "Fabricantes directos de escaleras mecánicas y rampas móviles para centros comerciales, aeropuertos y alto tráfico. Instalación y mantenimiento integral.",
+        en: "Direct manufacturers of escalators and moving walkways for shopping centers, airports, and high-traffic spaces. Full installation and maintenance.",
+      },
+    },
     images: [
       "/images/corporativo/servicios/escaleras-mecanicas/escalera-centro-comercial.webp",
       "/images/corporativo/servicios/escaleras-mecanicas/escalera-peldanos.webp",
@@ -262,6 +289,16 @@ export const services = [
         "We guide every organization along its technology roadmap, from initial assessment through implementation and ongoing support, ensuring scalability and security in every solution we deploy.",
       ],
     },
+    seo: {
+      title: {
+        es: "Tecnología, Redes y Equipos Corporativos | Asiaven B2B",
+        en: "Corporate Technology, Networks & Hardware | Asiaven B2B",
+      },
+      description: {
+        es: "Soluciones en telecomunicaciones, redes corporativas, videovigilancia y equipamiento tecnológico con garantía integral de 3 años para empresas.",
+        en: "Enterprise telecommunications, data networks, video surveillance, and corporate hardware solutions backed by a 3-year comprehensive warranty.",
+      },
+    },
     images: [
       "/images/corporativo/servicios/tecnologia-y-telecomunicaciones/sala-servidores-racks.webp",
       "/images/corporativo/servicios/tecnologia-y-telecomunicaciones/pantalla-led.webp",
@@ -291,6 +328,16 @@ export const services = [
         "We offer flexible, scalable packaging solutions tailored to each client's specific volume and requirements, with competitive delivery times and complete product traceability.",
       ],
     },
+    seo: {
+      title: {
+        es: "Fabricación de Envases y Latas de Aluminio | Asiaven",
+        en: "Aluminum Packaging & Can Manufacturing | Asiaven",
+      },
+      description: {
+        es: "Fabricación y distribución de latas y envases de aluminio para la industria alimentaria y de bebidas con estándares sanitarios y trazabilidad total.",
+        en: "Manufacturing and distribution of aluminum cans and packaging for the food and beverage industry with strict sanitary standards and traceability.",
+      },
+    },
     images: [
       "/images/corporativo/servicios/envases/linea-produccion-latas-1.webp",
       "/images/corporativo/servicios/envases/linea-produccion-latas-2.webp",
@@ -315,6 +362,16 @@ export const services = [
         "Our engineering team works with international project management methodologies, efficiently coordinating contractors, suppliers, and multidisciplinary teams to meet established deadlines.",
         "We prioritize occupational safety and regulatory compliance on every site, giving our clients the peace of mind of working with a reliable partner with proven experience in large-scale projects.",
       ],
+    },
+    seo: {
+      title: {
+        es: "Construcción Civil e Infraestructura Industrial | Asiaven",
+        en: "Civil Construction & Industrial Infrastructure | Asiaven",
+      },
+      description: {
+        es: "Gestión integral de proyectos de construcción civil e infraestructura corporativa e industrial bajo estándares internacionales de seguridad y calidad.",
+        en: "Comprehensive civil construction and corporate/industrial infrastructure project management built to international safety and quality standards.",
+      },
     },
     images: [
       "/images/corporativo/servicios/construccion/obra-en-construccion.webp",
@@ -341,6 +398,16 @@ export const services = [
         "We have large-scale production capacity and specialized technical advisory services, guiding our clients in selecting the best solution for their gas storage and transport needs.",
       ],
     },
+    seo: {
+      title: {
+        es: "Cilindros y Recipientes de Gas Licuado | Asiaven B2B",
+        en: "Certified Liquefied Gas Cylinders (LPG) | Asiaven",
+      },
+      description: {
+        es: "Fabricación y suministro mayorista de cilindros industriales certificados para almacenamiento y distribución de gas licuado para distribuidores.",
+        en: "Manufacturing and wholesale supply of certified industrial cylinders for liquefied gas storage and distribution, exclusively for distributors.",
+      },
+    },
     images: [
       "/images/corporativo/servicios/recipientes-gas-licuado/cilindro-gas-industrial.webp",
       "/images/corporativo/servicios/recipientes-gas-licuado/tanque-gas-industrial.webp",
@@ -365,6 +432,16 @@ export const services = [
         "Our team manages the logistics and customs process from start to finish, including quality control at origin, cargo consolidation, and complete traceability of every shipment, reducing operating times and costs.",
         "We work with a well-established network of suppliers in Asia, allowing us to offer competitive commercial terms and guarantee supply continuity for large-scale industrial and commercial projects.",
       ],
+    },
+    seo: {
+      title: {
+        es: "Compras Internacionales e Importación Asia | Asiaven",
+        en: "International Procurement & Asia Sourcing | Asiaven",
+      },
+      description: {
+        es: "Gestión integral de compras internacionales e importación desde Asia: negociación con fabricantes certificados, control de calidad y logística aduanera.",
+        en: "End-to-end international procurement and sourcing from Asia: direct manufacturer negotiation, quality control at origin, and customs logistics.",
+      },
     },
     images: [
       "/images/corporativo/servicios/compras-internacionales/puerto-contenedores.webp",
