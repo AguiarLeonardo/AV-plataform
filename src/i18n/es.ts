@@ -28,7 +28,7 @@ const es = {
         {
           title: "Ingeniería de Precisión en Movilidad Vertical",
           subtitle:
-            "Especialistas en la instalación, modernización y mantenimiento de sistemas de ascensores y escaleras mecánicas con estándares internacionales.",
+            "Fabricantes directos especializados en el diseño, instalación, modernización y mantenimiento de ascensores y escaleras mecánicas con estándares internacionales.",
           image: "/images/corporativo/banners/hero/banner-movilidad-vertical.webp",
           ctas: [{ text: "Soluciones en Elevación", serviceSlug: "ascensores" as const, primary: true }],
         },
@@ -115,12 +115,16 @@ const es = {
       intro: "El respaldo del Grupo Asiaven estructurado para atender cada sector estratégico.",
       divisions: [
         {
-          name: "AV Constructora",
+          name: "AV Construction",
           description: "Proyectos de infraestructura, obras civiles y desarrollo industrial.",
         },
         {
           name: "AV Elevators",
-          description: "Soluciones en equipos de elevación, grúas y plataformas de trabajo en altura.",
+          description: "Fabricación directa, instalación y modernización de ascensores corporativos y residenciales.",
+        },
+        {
+          name: "AV Escalator",
+          description: "Fabricación, instalación y mantenimiento de escaleras y rampas mecánicas para espacios de alto tráfico.",
         },
         {
           name: "AV Maquinarias Pesadas",
@@ -391,7 +395,7 @@ const es = {
     services: {
       title: "Nuestros Servicios - Asiaven",
       description:
-        "Conoce todos los servicios de Grupo Asiaven: ascensores, escaleras mecánicas, tecnología, construcción y más.",
+        "Fabricantes directos de ascensores y escaleras mecánicas. Conoce todos los servicios de Grupo Asiaven en tecnología, envases y construcción.",
     },
     packaging: {
       // No la usa /envases (no pasa por el diccionario) — misma razón que

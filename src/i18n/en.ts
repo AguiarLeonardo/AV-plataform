@@ -19,7 +19,7 @@ export default {
         {
           title: "Precision Engineering in Vertical Mobility",
           subtitle:
-            "Specialists in the installation, modernization, and maintenance of elevator and escalator systems with international standards.",
+            "Direct manufacturers specializing in the design, installation, modernization, and maintenance of elevator and escalator systems to international standards.",
           image: "/images/corporativo/banners/hero/banner-movilidad-vertical.webp",
           ctas: [{ text: "Elevation Solutions", serviceSlug: "ascensores" as const, primary: true }],
         },
@@ -105,12 +105,16 @@ export default {
       intro: "The backing of Grupo Asiaven, structured to serve every strategic sector.",
       divisions: [
         {
-          name: "AV Constructora",
+          name: "AV Construction",
           description: "Infrastructure projects, civil works, and industrial development.",
         },
         {
           name: "AV Elevators",
-          description: "Solutions in elevation equipment, cranes, and elevated work platforms.",
+          description: "Direct manufacturing, installation, and modernization of corporate and residential elevators.",
+        },
+        {
+          name: "AV Escalator",
+          description: "Manufacturing, installation, and maintenance of escalators and moving walkways for high-traffic spaces.",
         },
         {
           name: "AV Maquinarias Pesadas",
@@ -355,7 +359,8 @@ export default {
     },
     services: {
       title: "Our Services - Asiaven",
-      description: "Discover all of Grupo Asiaven's services: elevators, escalators, technology, construction, and more.",
+      description:
+        "Direct manufacturers of elevators and escalators. Discover all of Grupo Asiaven's services in technology, packaging, and construction.",
     },
     packaging: {
       title: "Packaging Catalog - Asiaven",

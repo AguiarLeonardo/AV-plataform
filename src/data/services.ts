@@ -32,17 +32,17 @@ export const services = [
     slug: "ascensores" as const,
     title: { es: "Ascensores", en: "Elevators" },
     shortDescription: {
-      es: "Instalación, modernización y mantenimiento de sistemas de elevación vertical para edificios residenciales y comerciales.",
-      en: "Installation, modernization, and maintenance of vertical elevation systems for residential and commercial buildings.",
+      es: "Fabricación, instalación, modernización y mantenimiento de sistemas de elevación vertical para edificios residenciales y comerciales.",
+      en: "Manufacturing, installation, modernization, and maintenance of vertical elevation systems for residential and commercial buildings.",
     },
     fullDescription: {
       es: [
-        "En Asiaven diseñamos e instalamos sistemas de elevación vertical de última generación, cumpliendo con los más altos estándares internacionales de seguridad y eficiencia energética. Nuestro equipo técnico certificado acompaña cada proyecto desde la ingeniería inicial hasta la puesta en marcha, garantizando soluciones a la medida de torres corporativas, conjuntos residenciales y centros comerciales de gran altura.",
+        "En Asiaven somos fabricantes directos: diseñamos, fabricamos e instalamos sistemas de elevación vertical de última generación bajo los más altos estándares internacionales de seguridad y eficiencia energética. Controlar la fabricación desde origen nos permite adaptar cada ascensor a las exigencias técnicas y arquitectónicas de torres corporativas, conjuntos residenciales, hospitales y centros comerciales, acompañando el proyecto desde la ingeniería inicial hasta la puesta en marcha.",
         "Contamos con programas de modernización que extienden la vida útil de equipos existentes, incorporando tecnología de control inteligente, ahorro energético y mejoras sustanciales en el confort y la seguridad de los usuarios finales.",
         "Nuestro servicio de mantenimiento preventivo y correctivo asegura la continuidad operativa, con tiempos de respuesta rápidos y personal especializado disponible para atender cualquier eventualidad en la infraestructura vertical de nuestros clientes.",
       ],
       en: [
-        "At Asiaven we design and install state-of-the-art vertical elevation systems, meeting the highest international standards for safety and energy efficiency. Our certified technical team supports every project from initial engineering through commissioning, delivering solutions tailored to corporate towers, residential complexes, and high-rise shopping centers.",
+        "At Asiaven we are direct manufacturers: we design, manufacture, and install state-of-the-art vertical elevation systems built to the highest international standards for safety and energy efficiency. In-house manufacturing allows us to tailor every elevator to the technical and architectural demands of corporate towers, residential complexes, hospitals, and shopping centers, supporting each project from initial engineering through commissioning.",
         "We offer modernization programs that extend the service life of existing equipment, incorporating smart control technology, energy savings, and substantial improvements in end-user comfort and safety.",
         "Our preventive and corrective maintenance service ensures operational continuity, with fast response times and specialized staff available to address any incident in our clients' vertical infrastructure.",
       ],
@@ -174,18 +174,18 @@ export const services = [
     slug: "escaleras-mecanicas" as const,
     title: { es: "Escaleras Mecánicas", en: "Escalators" },
     shortDescription: {
-      es: "Sistemas de transporte mecánico para centros comerciales, aeropuertos y espacios de alto tráfico peatonal.",
-      en: "Mechanical transport systems for shopping centers, airports, and high pedestrian-traffic spaces.",
+      es: "Fabricación, instalación y mantenimiento de escaleras y rampas mecánicas para centros comerciales, aeropuertos y alto tráfico peatonal.",
+      en: "Manufacturing, installation, and maintenance of escalators and moving walkways for shopping centers, airports, and high-traffic spaces.",
     },
     fullDescription: {
       es: [
-        "Ofrecemos soluciones integrales de transporte mecánico, incluyendo escaleras y pasillos rodantes diseñados para operar de forma continua en entornos de alto tráfico peatonal como aeropuertos, centros comerciales y estaciones de transporte.",
-        "Nuestros equipos incorporan tecnología de última generación en materia de seguridad, con sistemas de frenado, sensores de sobrecarga y componentes de bajo mantenimiento que reducen significativamente el tiempo de inactividad.",
+        "Como fabricantes directos de sistemas de movilidad mecánica, diseñamos, fabricamos e instalamos escaleras mecánicas y pasillos rodantes concebidos para operar de forma continua en entornos de alto tráfico peatonal, como aeropuertos, centros comerciales y estaciones de transporte masivo.",
+        "Cada unidad sale de nuestra línea de producción con tecnología de última generación en materia de seguridad, integrando sistemas de frenado inteligente, sensores de sobrecarga y componentes de alta durabilidad que reducen significativamente el tiempo de inactividad.",
         "El plan de mantenimiento preventivo que ofrecemos está diseñado para maximizar la vida útil de los equipos, minimizando interrupciones operativas y garantizando el cumplimiento de las normativas técnicas vigentes en cada país donde operamos.",
       ],
       en: [
-        "We offer comprehensive mechanical transport solutions, including escalators and moving walkways designed to operate continuously in high pedestrian-traffic environments such as airports, shopping centers, and transit stations.",
-        "Our equipment incorporates the latest safety technology, with braking systems, overload sensors, and low-maintenance components that significantly reduce downtime.",
+        "As direct manufacturers of mechanical mobility systems, we design, manufacture, and install escalators and moving walkways engineered for continuous operation in high pedestrian-traffic environments such as airports, shopping centers, and mass transit stations.",
+        "Every unit leaves our production line equipped with the latest safety technology, integrating smart braking systems, overload sensors, and high-durability components that significantly reduce downtime.",
         "Our preventive maintenance plan is designed to maximize equipment lifespan, minimizing operational interruptions and ensuring compliance with current technical regulations in every country where we operate.",
       ],
     },
