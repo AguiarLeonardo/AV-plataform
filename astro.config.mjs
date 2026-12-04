@@ -8,6 +8,12 @@ import sitemap from '@astrojs/sitemap';
 
 import { getAllTranslatedPairs, buildAbsoluteUrl } from './src/i18n/routes.ts';
 import { getLangFromUrl } from './src/i18n/utils.ts';
+import { STORE_CATALOG_LIVE } from './src/config/storeFlags.ts';
+
+const LIVE_STORE_PATHS = new Set([
+  '/store/recipientes/gas-licuado',
+  '/store/soporte/contacto-ventas',
+]);
 
 /**
  * @astrojs/sitemap trae una opción `i18n` integrada, pero asume que cada
@@ -54,7 +60,17 @@ export default defineConfig({
       // /vista-360/* son páginas noindex de venta directa (enlace para
       // compartir, no contenido de captación) — no deben aparecer en el
       // sitemap además de llevar la meta robots noindex,nofollow.
-      filter: (page) => !new URL(page).pathname.startsWith('/vista-360/'),
+      // Mientras STORE_CATALOG_LIVE sea false, también excluimos los stubs
+      // "Próximamente" de /store/* (llevan noindex,nofollow) y dejamos solo
+      // las rutas reales activas (LIVE_STORE_PATHS).
+      filter: (page) => {
+        const pathname = new URL(page).pathname.replace(/\/$/, '') || '/';
+        if (pathname.startsWith('/vista-360/')) return false;
+        if (!STORE_CATALOG_LIVE && (pathname === '/store' || pathname.startsWith('/store/'))) {
+          return LIVE_STORE_PATHS.has(pathname);
+        }
+        return true;
+      },
       serialize(item) {
         const url = new URL(item.url);
         const locale = getLangFromUrl(url);

@@ -66,9 +66,15 @@ export default function HeroSlider({ slides, prevLabel, nextLabel, goToSlideLabe
               </p>
             )}
 
-            <h1 className="mt-2 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
-              {slide.title}
-            </h1>
+            {index === 0 ? (
+              <h1 className="mt-2 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
+                {slide.title}
+              </h1>
+            ) : (
+              <h2 className="mt-2 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
+                {slide.title}
+              </h2>
+            )}
 
             <p className="mt-6 max-w-2xl text-lg font-light leading-relaxed text-gray-200 sm:text-xl md:max-w-3xl">
               {slide.subtitle}

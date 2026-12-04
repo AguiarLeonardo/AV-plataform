@@ -6,9 +6,10 @@ import ProductFeatureSlider from "../../components/react/ProductFeatureSlider.ts
 import { services, type SubProduct } from "../../data/services";
 import { Download, AlertTriangle } from "lucide-react";
 import { localize, t } from "../../i18n/utils";
-import { getRouteHref, getServiceDetailUrls } from "../../i18n/routes";
+import { buildAbsoluteUrl, getRouteHref, getServiceDetailUrls } from "../../i18n/routes";
 import { catalogPdfExists } from "../../utils/pdfExists";
 import { buildWhatsappHref } from "../../config/whatsapp";
+import { buildBreadcrumbJsonLd, buildServiceJsonLd } from "../../utils/seo";
 
 const techCatalogPdfExists = catalogPdfExists("catalogo-tecnologia.pdf");
 const envasesCatalogPdfExists = catalogPdfExists("catalogo-envases.pdf");
@@ -48,9 +49,38 @@ const subProducts = service.subProducts?.map((subProduct: SubProduct) => ({
 // literal no sirve aquí porque service.slug solo se conoce en runtime.
 const whatsappMessages = t(lang, "services").whatsappQuote;
 const whatsappHref = buildWhatsappHref(whatsappMessages[service.slug]);
+
+const site = Astro.site ?? new URL("https://www.asiaven.com");
+const serviceTitle = localize(service.title, lang);
+const seoTitle = localize(service.seo.title, lang);
+const seoDescription = localize(service.seo.description, lang);
+const serviceCanonicalUrl = buildAbsoluteUrl(detailUrls.es, site.origin);
+
+const serviceSchema = buildServiceJsonLd({
+  name: serviceTitle,
+  serviceType: serviceTitle,
+  description: seoDescription,
+  url: serviceCanonicalUrl,
+  image: service.images[0],
+  site,
+  subProductsHeading: service.subProductsHeading ? localize(service.subProductsHeading, lang) : undefined,
+  subProducts: subProducts?.map((sp) => ({ title: sp.title, image: sp.image })),
+});
+
+const breadcrumbSchema = buildBreadcrumbJsonLd([
+  { name: t(lang, "nav.home"), url: buildAbsoluteUrl(getRouteHref("home", lang), site.origin) },
+  { name: t(lang, "nav.services"), url: buildAbsoluteUrl(getRouteHref("services", lang), site.origin) },
+  { name: serviceTitle, url: serviceCanonicalUrl },
+]);
 ---
 
-<Layout title={`${localize(service.title, lang)} - Asiaven`} dynamicHreflang={detailUrls}>
+<Layout
+  title={seoTitle}
+  description={seoDescription}
+  ogImage={service.images[0]}
+  dynamicHreflang={detailUrls}
+  jsonLd={[serviceSchema, breadcrumbSchema]}
+>
   <div class="max-w-7xl mx-auto px-4 pt-24 pb-16 md:pt-32 md:pb-24">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
       {"video" in service && service.video ? (
@@ -62,7 +92,7 @@ const whatsappHref = buildWhatsappHref(whatsappMessages[service.slug]);
           playLabel={t(lang, "services.videoPlayer.playLabel")}
         />
       ) : (
-        <ServiceSlider images={service.images} client:load />
+        <ServiceSlider images={service.images} serviceTitle={serviceTitle} lang={lang} client:load />
       )}
 
       <div class="prose prose-lg text-gray-700">

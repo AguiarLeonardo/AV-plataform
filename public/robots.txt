@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+Disallow: /vista-360/
+Disallow: /store/busqueda
+Disallow: /store/cotizacion
+Disallow: /store/envios
+Disallow: /store/garantia
+Disallow: /store/medida/
+Disallow: /store/productos
+Disallow: /store/soluciones-empresariales
+Disallow: /store/soporte/asesoria-compra
+Disallow: /store/soporte/descargas
+Disallow: /store/soporte/faq
+Disallow: /store/soporte/informacion
+Disallow: /store/soporte/ticket
+
+Sitemap: https://www.asiaven.com/sitemap-index.xml

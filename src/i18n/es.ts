@@ -379,9 +379,9 @@ const es = {
   },
   seo: {
     home: {
-      title: "Asiaven - Inicio",
+      title: "Grupo Asiaven | Fabricantes de Ascensores y Soluciones",
       description:
-        "Grupo Asiaven - Soluciones corporativas integrales. Especialistas en movilidad vertical, infraestructura tecnológica, y equipamiento industrial de alto nivel.",
+        "Grupo Asiaven: fabricantes directos de ascensores y escaleras mecánicas. Soluciones corporativas en tecnología, envases y construcción en Venezuela y EE. UU.",
     },
     contact: {
       title: "Contáctanos - Asiaven",
