@@ -190,6 +190,10 @@ const es = {
     fieldSubject: "Asunto",
     fieldMessage: "Mensaje",
     submitButton: "Enviar",
+    sendingButton: "Enviando...",
+    successMessage: "Tu mensaje fue enviado correctamente. Nuestro equipo se pondrá en contacto contigo pronto.",
+    errorMessage:
+      "No pudimos enviar tu mensaje en este momento. Por favor escríbenos directamente a proyectos@asiaven.com.",
     moreInfoEyebrow: "Más información",
     faqHeading: "Preguntas Frecuentes",
     faqs: [

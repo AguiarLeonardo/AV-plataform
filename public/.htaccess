@@ -1,0 +1,87 @@
+# ==============================================================================
+# Configuración Apache para Grupo Asiaven (Bluehost + Astro static)
+# Dominio canónico: https://www.asiaven.com | trailingSlash: 'never'
+# ==============================================================================
+
+Options -Indexes
+DirectorySlash Off
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1. Bloquear acceso a archivos/carpetas ocultas excepto .well-known/ (AutoSSL)
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteRule "(^|/)\." - [F,L]
+
+  # 2. Redirección 301 a https://www.asiaven.com solo en GET/HEAD (no rompe POST a /api/contact.php)
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} !^www\.asiaven\.com$ [NC]
+  RewriteRule ^ https://www.asiaven.com%{REQUEST_URI} [R=301,L]
+
+  # 3. Eliminar slash final (trailingSlash: 'never') en GET/HEAD salvo raíz y /api/
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteCond %{REQUEST_URI} !^/api/
+  RewriteRule ^(.+)/$ https://www.asiaven.com/$1 [R=301,L]
+
+  # 4. Reescritura interna para carpetas compiladas por Astro (dist/ruta/index.html -> 200 OK sin bucles)
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.*?)/?$ $1/index.html [L]
+</IfModule>
+
+# ==============================================================================
+# Compresión GZIP (mod_deflate)
+# ==============================================================================
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+  AddOutputFilterByType DEFLATE application/javascript application/json application/xml application/xhtml+xml
+  AddOutputFilterByType DEFLATE image/svg+xml font/woff2
+</IfModule>
+
+# ==============================================================================
+# Caché de navegador (mod_expires)
+# ==============================================================================
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 month"
+
+  # HTML y API sin caché persistente
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/json "access plus 0 seconds"
+
+  # Assets estáticos e imágenes optimizadas
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType video/webm "access plus 6 months"
+  ExpiresByType video/mp4 "access plus 6 months"
+</IfModule>
+
+# ==============================================================================
+# Cabeceras de seguridad y control de caché (mod_headers)
+# ==============================================================================
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # Bundles con hash de Astro: caché inmutable de 1 año
+  <If "%{REQUEST_URI} =~ m#^/_astro/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+
+  # HTML y API: nunca cachear respuestas dinámicas ni documentos HTML
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  <If "%{REQUEST_URI} =~ m#^/api/#">
+    Header set Cache-Control "no-store, no-cache, must-revalidate"
+  </If>
+</IfModule>

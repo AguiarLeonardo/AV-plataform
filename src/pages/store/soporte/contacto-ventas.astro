@@ -12,7 +12,12 @@ import StoreNavigation from "../../../components/react/StoreNavigation.tsx";
       Déjanos tus datos y un especialista en infraestructura tecnológica se comunicará contigo a la brevedad.
     </p>
 
-    <form id="sales-contact-form" class="mt-10 flex flex-col gap-5">
+    <form id="sales-contact-form" method="POST" action="/api/contact.php" class="mt-10 flex flex-col gap-5">
+      <div class="hidden" aria-hidden="true">
+        <label for="sales-company-website">Website</label>
+        <input type="text" id="sales-company-website" name="company_website" tabindex="-1" autocomplete="off" />
+      </div>
+      <input type="hidden" name="form_started_at" value="" />
       <div class="flex items-center justify-between mb-4">
         <h3 class="text-lg font-bold">Tus Datos</h3>
         <button type="button" class="toggle-b2b text-sm text-gray-500 hover:text-blue-600 underline">
@@ -92,8 +97,15 @@ import StoreNavigation from "../../../components/react/StoreNavigation.tsx";
         ></textarea>
       </div>
 
+      <div
+        id="sales-contact-feedback"
+        class="hidden rounded-lg border px-4 py-3 text-sm"
+        role="status"
+        aria-live="polite"
+      ></div>
+
       <button
-        type="button"
+        type="submit"
         id="sales-contact-submit"
         class="mt-2 w-full rounded-lg bg-corporativo-blue px-6 py-3 text-sm font-semibold text-white shadow-lg transition-colors hover:bg-corporativo-blue/90"
       >
@@ -109,7 +121,12 @@ import StoreNavigation from "../../../components/react/StoreNavigation.tsx";
   initSupportForm({
     formId: "sales-contact-form",
     submitId: "sales-contact-submit",
+    feedbackId: "sales-contact-feedback",
+    source: "store-contacto-ventas",
+    sendingLabel: "Enviando...",
     successMessage: "Mensaje enviado al equipo de ventas. Nos contactaremos pronto.",
+    errorMessage:
+      "No pudimos enviar tu solicitud en este momento. Por favor escríbenos directamente a proyectos@asiaven.com.",
     toggleLabelOn: "¿Compras para una empresa?",
     toggleLabelOff: "¿Compra personal?",
   });

@@ -109,7 +109,21 @@ const offices = [
           {es.contact.formIntro}
         </p>
 
-        <form class="mt-8 flex flex-col gap-5">
+        <form
+          id="contact-form"
+          method="POST"
+          action="/api/contact.php"
+          data-sending-label={es.contact.sendingButton}
+          data-success-message={es.contact.successMessage}
+          data-error-message={es.contact.errorMessage}
+          class="mt-8 flex flex-col gap-5"
+        >
+          <div class="hidden" aria-hidden="true">
+            <label for="company_website">Website</label>
+            <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off" />
+          </div>
+          <input type="hidden" name="form_started_at" value="" />
+
           <div>
             <label for="nombre" class="mb-1.5 block text-sm font-semibold text-corporativo-gray">
               {es.contact.fieldName}
@@ -117,7 +131,8 @@ const offices = [
             <input
               type="text"
               id="nombre"
-              name="nombre"
+              name="name"
+              maxlength="120"
               required
               class="w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 text-corporativo-gray placeholder:text-gray-400 focus:border-corporativo-blue focus:outline-none focus:ring-1 focus:ring-corporativo-blue"
             />
@@ -131,6 +146,7 @@ const offices = [
               type="email"
               id="email"
               name="email"
+              maxlength="254"
               required
               class="w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 text-corporativo-gray placeholder:text-gray-400 focus:border-corporativo-blue focus:outline-none focus:ring-1 focus:ring-corporativo-blue"
             />
@@ -143,7 +159,8 @@ const offices = [
             <input
               type="text"
               id="asunto"
-              name="asunto"
+              name="subject"
+              maxlength="180"
               class="w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 text-corporativo-gray placeholder:text-gray-400 focus:border-corporativo-blue focus:outline-none focus:ring-1 focus:ring-corporativo-blue"
             />
           </div>
@@ -154,12 +171,20 @@ const offices = [
             </label>
             <textarea
               id="mensaje"
-              name="mensaje"
+              name="message"
               rows="5"
+              maxlength="4000"
               required
               class="w-full resize-none rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 text-corporativo-gray placeholder:text-gray-400 focus:border-corporativo-blue focus:outline-none focus:ring-1 focus:ring-corporativo-blue"
             ></textarea>
           </div>
+
+          <div
+            id="contact-form-feedback"
+            class="hidden rounded-lg border px-4 py-3 text-sm"
+            role="status"
+            aria-live="polite"
+          ></div>
 
           <button
             type="submit"
@@ -183,3 +208,22 @@ const offices = [
     </div>
   </div>
 </Layout>
+
+<script>
+  import { initContactForm } from "../utils/contactForm";
+
+  const form = document.getElementById("contact-form");
+  initContactForm({
+    formId: "contact-form",
+    feedbackId: "contact-form-feedback",
+    lang: "es",
+    source: "contactanos",
+    sendingLabel: form?.dataset.sendingLabel ?? "Enviando...",
+    defaultSuccessMessage:
+      form?.dataset.successMessage ??
+      "Tu mensaje fue enviado correctamente. Nuestro equipo se pondrá en contacto contigo pronto.",
+    defaultErrorMessage:
+      form?.dataset.errorMessage ??
+      "No pudimos enviar tu mensaje en este momento. Por favor escríbenos directamente a proyectos@asiaven.com.",
+  });
+</script>
