@@ -194,6 +194,10 @@ export const services = [
       "/images/corporativo/servicios/escaleras-mecanicas/escalera-peldanos.webp",
       "/images/corporativo/servicios/escaleras-mecanicas/rampa-mecanica.webp",
     ],
+    video: {
+      webm: "/videos/servicio-escaleras.webm",
+      mp4: "/videos/servicio-escaleras.mp4",
+    },
     subProductsHeading: {
       es: "Nuestros Sistemas de Movilidad",
       en: "Our Mobility Systems",
